@@ -5,7 +5,7 @@ class Hospital < ApplicationRecord
   after_update_commit :send_update_email
 
   private
-  
+
   def send_update_email
     HospitalMailer.details_updated(self, saved_changes.except("updated_at")).deliver_now
   end

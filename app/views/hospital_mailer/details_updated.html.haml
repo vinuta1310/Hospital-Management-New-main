@@ -1,11 +1,11 @@
 %p Hello,
 
-%p 
-  The following details of 
-  %strong= @hospital.name 
+%p
+  The following details of
+  %strong= @hospital.name
   have been successfully updated.
 
-%ul 
+%ul
   - @changes.each do |attribute, values|
     %li
       %strong= "#{attribute.humanize} "
@@ -14,4 +14,3 @@
       = " #{values[0]} "
       %strong To:
       = " #{values[1]}"
-  
