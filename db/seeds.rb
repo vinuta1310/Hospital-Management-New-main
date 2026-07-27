@@ -31,5 +31,5 @@ TOTAL_RECORDS = 3_000_000
     end
   end
 
-puts "Finished creating #{total_records} hospitals"
+puts "Finished creating #{TOTAL_RECORDS} hospitals"
 puts "Time taken: #{time.round(2)} seconds"
