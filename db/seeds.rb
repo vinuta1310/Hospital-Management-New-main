@@ -8,18 +8,28 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-batch_size = 300
+BATCH_SIZE = 50_000
+TOTAL_RECORDS = 3_000_000
 
-3_000_000.times.each_slice(batch_size) do
-  hospitals = []
+  time = Benchmark.realtime do
+    (TOTAL_RECORDS / BATCH_SIZE).times do |i|
+      hospitals = []
 
-  batch_size.times do
-    hospitals << Hospital.new(
-      name: "#{Faker::Address.city} Hospital",
-      address: Faker::Address.full_address,
-      admin_email: Faker::Internet.unique.email
-    )
+      BATCH_SIZE.times do
+        hospitals << Hospital.new(
+          name: "#{Faker::Address.city} Hospital",
+          address: Faker::Address.full_address,
+          admin_email: Faker::Internet.unique.email
+        )
+      end
+
+      batch_time = Benchmark.realtime do
+        Hospital.import(hospitals)
+      end
+
+      puts "Batch #{i + 1}: #{BATCH_SIZE} records imported in #{batch_time.round(2)} seconds"
+    end
   end
 
-  Hospital.import hospitals
-end
+puts "Finished creating #{total_records} hospitals"
+puts "Time taken: #{time.round(2)} seconds"
