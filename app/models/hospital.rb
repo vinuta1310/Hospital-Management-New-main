@@ -1,6 +1,6 @@
 class Hospital < ApplicationRecord
   has_many :doctors
-  validates :name, :admin_email, presence: true
+  validates :admin_email, presence: true
 
   after_update_commit :send_update_email
 

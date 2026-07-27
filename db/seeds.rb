@@ -8,10 +8,18 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-1000.times do
-  Hospital.create(
-    name: Faker::Company.name
-  )
-end
+batch_size = 300
 
-puts "Created #{Hospital.count} hospitals"
+3_000_000.times.each_slice(batch_size) do
+  hospitals = []
+
+  batch_size.times do
+    hospitals << Hospital.new(
+      name: "#{Faker::Address.city} Hospital",
+      address: Faker::Address.full_address,
+      admin_email: Faker::Internet.unique.email
+    )
+  end
+
+  Hospital.import hospitals
+end
