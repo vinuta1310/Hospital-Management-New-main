@@ -1,7 +1,18 @@
 class HospitalsController < ApplicationController
   before_action :set_hospital, only: %i[show edit destroy update]
   def index
-    @hospitals = Hospital.page(params[:page]).per(20)
+    debugger
+    if params[:hospital_search]
+      search_query = params[:hospital_search][:search]
+    end
+
+    if search_query.present?
+      hospitals = Hospital.search_by_name(search_query)
+    else
+      hospitals = Hospital.all
+    end
+
+    @hospitals = hospitals.page(params[:page]).per(20)
   end
 
   def new
