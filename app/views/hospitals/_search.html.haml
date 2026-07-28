@@ -1,0 +1,3 @@
+= simple_form_for :hospital_search, url: hospitals_path, method: :get do |f|
+  = f.input :search, label: false, input_html: { placeholder: "Search hospitals..." }
+  = f.button :submit, "Search"
